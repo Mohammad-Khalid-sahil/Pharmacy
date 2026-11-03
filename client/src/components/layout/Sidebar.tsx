@@ -36,6 +36,8 @@ const Sidebar = () => {
 
   const handleClick = () => {
     dispatch(logoutUser());
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
     navigate('/');
   };
 

@@ -6,7 +6,7 @@ import Purchase from './purchase.model';
 import SellerLedger from '../sellerLedger/sellerLedger.model';
 import Product from '../product/product.model';
 import CashboxTransaction from '../cashboxTransaction/cashboxTransaction.model';
-import { CashboxDirection, SellerLedgerType } from '../../constant/ledgerTypes';
+import { CashboxDirection, SellerLedgerType, TSellerLedgerType } from '../../constant/ledgerTypes';
 import sortAndPaginatePipeline from '../../lib/sortAndPaginate.pipeline';
 import CustomError from '../../errors/customError';
 import logActivity from '../../lib/logActivity';
@@ -66,7 +66,16 @@ class PurchaseServices extends BaseServices<any> {
   }
 
   private async createLedgerForPurchase(purchase: any, paid: number, userId: string, session?: mongoose.ClientSession) {
-    const ledgerRows = [
+    const ledgerRows: Array<{
+      seller: unknown;
+      purchase: unknown;
+      type: TSellerLedgerType;
+      amount: number;
+      debit: number;
+      credit: number;
+      description: string;
+      createdBy: string;
+    }> = [
       {
         seller: purchase.seller,
         purchase: purchase._id,

@@ -1,4 +1,4 @@
-import { BaseQueryFn, FetchArgs } from '@reduxjs/toolkit/query';
+import { BaseQueryFn, FetchArgs, fetchBaseQuery } from '@reduxjs/toolkit/query';
 
 type QueryArgs = FetchArgs | string;
 type LocalDbResponse = {
@@ -32,19 +32,23 @@ declare global {
   }
 }
 
-export const offlineBaseQuery: BaseQueryFn<QueryArgs, unknown, { status: number; data: unknown }> = async (args) => {
+const cloudBaseQuery = fetchBaseQuery({
+  baseUrl: import.meta.env.VITE_API_BASE_URL || '/api/v1',
+  prepareHeaders: (headers) => {
+    const token = localStorage.getItem('token');
+    if (token && token !== 'local-admin-session-token') headers.set('authorization', `Bearer ${token}`);
+    return headers;
+  },
+});
+
+export const offlineBaseQuery: BaseQueryFn<QueryArgs, unknown, { status: number; data: unknown }> = async (args, api, extraOptions) => {
   if (!window.pharmacyDb?.request) {
-    return {
-      error: {
-        status: 500,
-        data: {
-          statusCode: 500,
-          success: false,
-          message: 'Embedded pharmacy database is not available. Open the app through Electron.',
-          data: null,
-        },
-      },
-    };
+    const language = localStorage.getItem('language');
+    const resolvedLanguage = language === 'en' || language === 'ps' || language === 'fa' ? language : 'fa';
+    const requestArgs = typeof args === 'string'
+      ? { url: args, method: 'GET', params: { language: resolvedLanguage } }
+      : { ...args, params: { ...(args.params || {}), language: resolvedLanguage } };
+    return cloudBaseQuery(requestArgs, api, extraOptions) as Promise<any>;
   }
 
   const language = localStorage.getItem('language');

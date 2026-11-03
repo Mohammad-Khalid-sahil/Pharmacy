@@ -30,8 +30,8 @@ const LoginPage = () => {
     formState: { errors },
   } = useForm({
     defaultValues: {
-      email: DEFAULT_LOCAL_USER.email,
-      password: DEFAULT_LOCAL_USER.password,
+      email: import.meta.env.VITE_DEMO_EMAIL || DEFAULT_LOCAL_USER.email,
+      password: import.meta.env.VITE_DEMO_PASSWORD || DEFAULT_LOCAL_USER.password,
     },
   });
 
@@ -42,20 +42,26 @@ const LoginPage = () => {
   }, [currentUser, navigate]);
 
   const onSubmit = async (data: FieldValues) => {
-    if (!window.auth?.login) {
-      toastMessage({ icon: 'error', text: 'Static login is not available. Open the app through Electron.' });
-      return;
-    }
-
     setIsLoading(true);
     try {
-      const res = await window.auth.login({ email: String(data.email), password: String(data.password) });
+      const res = window.auth?.login
+        ? await window.auth.login({ email: String(data.email), password: String(data.password) })
+        : await fetch(`${import.meta.env.VITE_API_BASE_URL || '/api/v1'}/users/login`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ email: String(data.email), password: String(data.password) }),
+          }).then(async (response) => {
+            const payload = await response.json();
+            return response.ok
+              ? { success: payload.success, token: payload.data?.token, user: payload.data?.user, message: payload.message }
+              : { success: false, message: payload.message };
+          });
 
-      if (res.success && res.token === 'local-admin-session-token' && res.user) {
+      if (res.success && res.token && res.user) {
         const user = res.user as TUser;
-        localStorage.setItem('token', 'local-admin-session-token');
+        localStorage.setItem('token', res.token);
         localStorage.setItem('user', JSON.stringify(user));
-        dispatch(loginUser({ token: 'local-admin-session-token', user }));
+        dispatch(loginUser({ token: res.token, user }));
         navigate('/', { replace: true });
         toastMessage({ icon: 'success', text: t('loginSuccess') });
         return;

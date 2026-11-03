@@ -11,11 +11,13 @@ const backupApi = baseApi.injectEndpoints({
       invalidatesTags: ['backup'],
     }),
     downloadBackup: builder.mutation<{ blob: Blob; fileName?: string }, string>({
-      queryFn: async (id) => {
+      queryFn: async (id, _api, _extra, baseQuery) => {
         if (!window.pharmacyDb?.request) {
-          return { error: { status: 500, data: { message: 'Embedded pharmacy database is not available.' } } };
+          const result = await baseQuery({ url: `/backups/${id}/download`, method: 'GET' }) as any;
+          if (result.error) return result;
+          const payload = result.data?.data as { payload?: string; fileName?: string };
+          return { data: { blob: new Blob([payload?.payload || '{}'], { type: 'application/json;charset=utf-8' }), fileName: payload?.fileName } };
         }
-
         const result = await window.pharmacyDb.request({ url: `/backups/${id}/download`, method: 'GET' });
 
         if (!result.success) {

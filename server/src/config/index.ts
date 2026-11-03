@@ -3,16 +3,11 @@ import path from 'path';
 import { z } from 'zod';
 
 const envPath = path.resolve(__dirname, '../../.env');
-const result = dotenv.config({ path: envPath });
-
-if (result.error) {
-  console.error(`Failed to load environment file at ${envPath}:`, result.error);
-  process.exit(1);
-}
+dotenv.config({ path: envPath });
 
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
-  PORT: z.string().min(1, 'PORT is required'),
+  PORT: z.string().default('8000'),
   DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
   JWT_SECRET: z.string().min(1, 'JWT_SECRET is required')
 });
