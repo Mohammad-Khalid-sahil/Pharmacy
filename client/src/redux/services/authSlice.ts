@@ -25,8 +25,8 @@ interface InitialState {
 
 export const DEFAULT_LOCAL_USER: TUser = {
   _id: 'local-default-user',
-  email: 'admin@pharmacy.local',
-  password: 'Admin12345',
+  email: '',
+  password: undefined,
   name: 'Pharmacy Admin',
   role: 'SUPER_ADMIN',
   status: 'ACTIVE',
@@ -65,3 +65,4 @@ export default authSlice.reducer;
 
 export const getCurrentUser = (state: RootState) => state.auth.user
 export const getCurrentToken = (state: RootState) => state.auth.token
+
