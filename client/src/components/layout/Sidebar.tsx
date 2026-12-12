@@ -1,4 +1,4 @@
-import { CloseOutlined, LogoutOutlined, MenuOutlined, MinusOutlined, MoonOutlined, PlusOutlined, RedoOutlined, SunOutlined, UserOutlined } from '@ant-design/icons';
+import { CloseOutlined, LogoutOutlined, MenuOutlined, MoonOutlined, SunOutlined, UserOutlined } from '@ant-design/icons';
 import { Avatar, Button, Layout, Menu, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
@@ -22,7 +22,6 @@ const languageLabels = {
 const Sidebar = () => {
   const [isMobileSidebar, setIsMobileSidebar] = useState(() => typeof window !== 'undefined' && window.innerWidth < 992);
   const [collapsed, setCollapsed] = useState(() => typeof window !== 'undefined' && window.innerWidth < 992);
-  const [zoomFactor, setZoomFactor] = useState(() => Number(localStorage.getItem('pharmacy.zoomFactor') || 1));
   const dispatch = useAppDispatch();
   const user = useAppSelector(getCurrentUser);
   const items = useSidebarItems(user);
@@ -40,17 +39,6 @@ const Sidebar = () => {
     localStorage.removeItem('user');
     navigate('/');
   };
-
-  const setZoom = async (factor: number) => {
-    const next = await window.pharmacyZoom?.set(factor);
-    const persisted = Number(next || factor || 1);
-    localStorage.setItem('pharmacy.zoomFactor', String(persisted));
-    setZoomFactor(persisted);
-  };
-
-  useEffect(() => {
-    window.pharmacyZoom?.set(zoomFactor);
-  }, [zoomFactor]);
 
   useEffect(() => {
     if (isMobileSidebar) setCollapsed(true);
@@ -79,11 +67,6 @@ const Sidebar = () => {
             {(['fa', 'ps', 'en'] as const).map((item) => (
               <button className={language === item ? 'active' : ''} onClick={() => setLanguage(item)} key={item} type='button' aria-pressed={language === item}>{languageLabels[item]}</button>
             ))}
-          </div>
-          <div className='navbar-zoom-controls' role='group' aria-label='Zoom controls'>
-            <Tooltip title='Zoom out'><Button aria-label='Zoom out' icon={<MinusOutlined />} onClick={() => setZoom(zoomFactor - 0.1)} /></Tooltip>
-            <Tooltip title='Reset zoom'><Button aria-label='Reset zoom' icon={<RedoOutlined />} onClick={() => setZoom(1)} /></Tooltip>
-            <Tooltip title='Zoom in'><Button aria-label='Zoom in' icon={<PlusOutlined />} onClick={() => setZoom(zoomFactor + 0.1)} /></Tooltip>
           </div>
           <Tooltip title={mode === 'dark' ? t('lightMode') : t('darkMode')}><Button className='navbar-action-button theme-toggle-button' aria-label={mode === 'dark' ? t('lightMode') : t('darkMode')} icon={mode === 'dark' ? <SunOutlined /> : <MoonOutlined />} onClick={toggleMode} /></Tooltip>
           <Tooltip title={t('logout')}><Button className='navbar-action-button logout-button' aria-label={t('logout')} icon={<LogoutOutlined />} onClick={handleClick}><span>{t('logout')}</span></Button></Tooltip>
