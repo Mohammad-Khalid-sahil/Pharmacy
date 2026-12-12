@@ -6336,6 +6336,39 @@ textarea.ant-input {
 }
 
 @media (max-width: 991px) {
+  .app-navbar { min-height: 112px; flex-direction: column; align-items: stretch; justify-content: center; gap: 0.55rem; padding: 0.55rem 0.75rem; }
+  .app-navbar__identity { flex-direction: row; justify-content: space-between; }
+  .app-navbar__identity .brand-logo { max-width: calc(100% - 54px); }
+  .app-navbar__identity .brand-logo__text strong { max-width: 58vw; }
+  .app-navbar__actions { flex-wrap: nowrap; justify-content: space-between; gap: 0.35rem; }
+  .navbar-language-switcher.language-switcher { flex: 1 1 auto; justify-content: flex-start; gap: 0.25rem; }
+  .navbar-language-switcher.language-switcher button { min-width: 0; min-height: 34px; padding-inline: clamp(0.38rem, 2vw, 0.65rem); font-size: 0.72rem; }
+  .navbar-zoom-controls { gap: 0.2rem; }
+  .navbar-zoom-controls .ant-btn { width: 34px; min-width: 34px; height: 34px; min-height: 34px; }
+  .navbar-action-button.ant-btn { width: 36px; min-width: 36px; height: 36px; min-height: 36px; }
+  .navbar-action-button.logout-button.ant-btn { width: 38px; min-width: 38px; padding: 0 !important; }
+  .navbar-action-button.logout-button span:not(.anticon) { display: none; }
+  .navbar-action-button.logout-button .anticon { margin: 0; }
+  .app-sidebar.ant-layout-sider { position: fixed !important; z-index: 1001; inset-block-start: 112px; inset-block-end: 0; inset-inline-start: 0; height: auto; max-height: calc(100dvh - 112px); box-shadow: 0 18px 48px rgba(6, 31, 36, 0.32); }
+  .app-sidebar.ant-layout-sider-collapsed { box-shadow: none; }
+  .sidebar-brand { display: none; }
+  .app-sidebar .sidebar-footer { display: none !important; }
+  .mobile-drawer-backdrop { position: fixed; z-index: 1000; inset: 112px 0 0; width: 100%; height: auto; padding: 0; border: 0; background: rgba(5, 20, 25, 0.48); }
+  .app-content { padding: 0.75rem !important; }
+}
+
+@media (max-width: 380px) {
+  .app-navbar { min-height: 122px; }
+  .app-navbar__actions { gap: 0.22rem; }
+  .navbar-language-switcher.language-switcher button { padding-inline: 0.32rem; font-size: 0.68rem; }
+  .navbar-zoom-controls .ant-btn { width: 31px; min-width: 31px; height: 32px; min-height: 32px; }
+  .navbar-action-button.ant-btn { width: 33px; min-width: 33px; height: 34px; min-height: 34px; }
+  .navbar-action-button.logout-button.ant-btn { width: 34px; min-width: 34px; }
+  .app-sidebar.ant-layout-sider { inset-block-start: 122px; max-height: calc(100dvh - 122px); }
+  .mobile-drawer-backdrop { inset-block-start: 122px; }
+}
+
+@media (max-width: 991px) {
   .mobile-app-navbar {
     position: fixed;
     z-index: 1003;
@@ -6548,4 +6581,89 @@ textarea.ant-input {
     background: #fff;
   }
 }
+
+/* Shared application toolbar: navigation controls stay above the drawer at every width. */
+.app-shell.ant-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+}
+
+.app-navbar {
+  position: relative;
+  z-index: 1010;
+  display: flex;
+  flex: 0 0 auto;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.75rem clamp(0.75rem, 2vw, 1.5rem);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-sidebar);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.app-navbar__identity,
+.app-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.app-navbar__identity .brand-logo { width: auto; }
+.app-navbar__identity .brand-logo__text strong { color: #f2f8fa; font-size: 0.92rem; }
+.app-navbar__actions { flex-wrap: wrap; justify-content: flex-end; }
+
+.app-nav-toggle.ant-btn,
+.navbar-action-button.ant-btn,
+.navbar-zoom-controls .ant-btn {
+  display: inline-flex;
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  border: 1px solid rgba(153, 246, 228, 0.26) !important;
+  border-radius: 12px !important;
+  background: rgba(236, 254, 255, 0.08) !important;
+  color: #d7f4f1 !important;
+  box-shadow: none;
+}
+
+.app-nav-toggle.ant-btn {
+  border-color: rgba(45, 212, 191, 0.65) !important;
+  background: #0f766e !important;
+  color: #fff !important;
+  font-size: 1.1rem;
+}
+
+.app-nav-toggle.ant-btn:hover,
+.app-nav-toggle.ant-btn:focus-visible { background: #0d9488 !important; color: #fff !important; }
+.navbar-action-button.logout-button.ant-btn { width: auto; padding: 0 0.85rem !important; border-color: rgba(248, 113, 113, 0.42) !important; color: #fecaca !important; }
+.navbar-action-button.logout-button .anticon { margin-inline-end: 0.4rem; }
+.navbar-zoom-controls { display: flex; gap: 0.35rem; }
+.navbar-zoom-controls .ant-btn { width: 36px; min-width: 36px; height: 36px; min-height: 36px; border-radius: 10px !important; }
+.navbar-language-switcher.language-switcher { width: auto; gap: 0.35rem; }
+.navbar-language-switcher.language-switcher button { min-width: 48px; min-height: 36px; padding-inline: 0.65rem; }
+
+.app-workspace.ant-layout {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-sidebar.ant-layout-sider { position: relative; top: auto; height: 100%; }
+.app-main-layout { height: 100%; min-height: 0; }
+.app-content { height: 100%; min-height: 0; }
+
+
+.app-sidebar .ant-layout-sider-trigger { display: none !important; }
+
 
