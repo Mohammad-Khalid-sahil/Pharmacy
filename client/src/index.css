@@ -6713,3 +6713,40 @@ textarea.ant-input {
 }
 
 
+
+
+/* Compact, single-row mobile navigation with buttons sized to their labels. */
+@media (max-width: 991px) {
+  .app-navbar { min-height: 68px; flex-direction: row; align-items: center; justify-content: space-between; gap: 0.45rem; padding: 0.45rem 0.7rem; direction: rtl; }
+  .app-navbar__identity { width: auto; min-height: 40px; flex: 0 0 auto; flex-direction: row; justify-content: flex-start; gap: 0.45rem; direction: rtl; }
+  .app-navbar__identity .brand-logo { max-width: none; gap: 0.35rem; }
+  .app-navbar__identity .brand-logo__text strong { max-width: 7rem; font-size: 0.78rem; }
+  .app-navbar__identity .brand-logo svg { width: 32px; height: 32px; }
+  .app-navbar__actions { width: auto; min-height: 40px; flex: 0 1 auto; justify-content: flex-start !important; gap: 0.35rem; direction: rtl; }
+  .navbar-language-switcher.language-switcher { flex: 0 1 auto; max-width: none; gap: 0.18rem; }
+  .navbar-language-switcher.language-switcher button { flex: 0 0 auto; width: auto; min-width: 32px; min-height: 32px; padding-inline: 0.38rem; font-size: 0.68rem; }
+  .navbar-language-switcher.language-switcher button:last-child { min-width: 46px; }
+  .navbar-language-switcher.language-switcher button:first-child { padding-inline: 0.42rem; }
+  .navbar-action-button.ant-btn { width: 34px; min-width: 34px; height: 34px; min-height: 34px; border-radius: 10px !important; }
+  .navbar-action-button.logout-button.ant-btn { width: 34px; min-width: 34px; }
+  .app-nav-toggle.ant-btn { width: 36px; min-width: 36px; height: 36px; min-height: 36px; border-radius: 10px !important; }
+  .app-sidebar.ant-layout-sider { inset-block-start: 68px; max-height: calc(100dvh - 68px); }
+  .mobile-drawer-backdrop { inset-block-start: 68px; }
+  .app-content { padding: 0.6rem !important; padding-block-start: 0.6rem !important; }
+}
+@media (max-width: 380px) {
+  .app-navbar { min-height: 62px; padding-inline: 0.45rem; gap: 0.25rem; }
+  .app-navbar__identity { gap: 0.3rem; }
+  .app-navbar__identity .brand-logo__text { display: none; }
+  .app-navbar__identity .brand-logo svg { width: 29px; height: 29px; }
+  .app-navbar__actions { gap: 0.22rem; }
+  .navbar-language-switcher.language-switcher { gap: 0.12rem; }
+  .navbar-language-switcher.language-switcher button { flex: 0 0 auto; min-width: 29px; min-height: 30px; padding-inline: 0.28rem; font-size: 0.63rem; }
+  .navbar-language-switcher.language-switcher button:last-child { min-width: 42px; }
+  .navbar-language-switcher.language-switcher button:first-child { padding-inline: 0.32rem; }
+  .navbar-action-button.ant-btn { width: 30px; min-width: 30px; height: 32px; min-height: 32px; }
+  .navbar-action-button.logout-button.ant-btn { width: 30px; min-width: 30px; }
+  .app-nav-toggle.ant-btn { width: 33px; min-width: 33px; height: 33px; min-height: 33px; }
+  .app-sidebar.ant-layout-sider { inset-block-start: 62px; max-height: calc(100dvh - 62px); }
+  .mobile-drawer-backdrop { inset-block-start: 62px; }
+}
