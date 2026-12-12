@@ -1,5 +1,5 @@
-import { CloseOutlined, LogoutOutlined, MenuOutlined, MoonOutlined, SunOutlined, UserOutlined } from '@ant-design/icons';
-import { Avatar, Button, Layout, Menu, Tooltip } from 'antd';
+import { CheckOutlined, CloseOutlined, GlobalOutlined, LogoutOutlined, MenuOutlined, MoonOutlined, SunOutlined, UserOutlined } from '@ant-design/icons';
+import { Avatar, Button, Dropdown, Layout, Menu, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useSidebarItems } from '../../constant/sidebarItems';
@@ -32,6 +32,11 @@ const Sidebar = () => {
   const selectedKey = location.pathname === '/' ? '/' : `/${location.pathname.split('/')[1]}`;
   const savedProfile = getPersistedProfileUser();
   const profileAvatar = user?.avatar || savedProfile?.avatar || userProPic;
+  const languageMenuItems = (Object.keys(languageLabels) as Array<keyof typeof languageLabels>).map((item) => ({
+    key: item,
+    label: languageLabels[item],
+    icon: language === item ? <CheckOutlined /> : <span className='language-menu-item__icon-space' />,
+  }));
 
   const handleClick = () => {
     dispatch(logoutUser());
@@ -68,11 +73,18 @@ const Sidebar = () => {
           <PharmacyLogo size={38} showText title={t('appName')} tone='light' />
         </div>
         <div className='app-navbar__actions'>
-          <div className='language-switcher navbar-language-switcher' role='group' aria-label='Language'>
-            {(['fa', 'ps', 'en'] as const).map((item) => (
-              <button className={language === item ? 'active' : ''} onClick={() => setLanguage(item)} key={item} type='button' aria-pressed={language === item}>{languageLabels[item]}</button>
-            ))}
-          </div>
+          <Dropdown
+            trigger={['click']}
+            placement='bottomRight'
+            menu={{
+              items: languageMenuItems,
+              selectedKeys: [language],
+              className: 'language-menu-dropdown',
+              onClick: ({ key }) => setLanguage(key as keyof typeof languageLabels),
+            }}
+          >
+            <Button className='navbar-action-button language-menu-button' aria-label={`Language: ${languageLabels[language]}`} title={`Language: ${languageLabels[language]}`} icon={<GlobalOutlined />} />
+          </Dropdown>
           <Tooltip title={mode === 'dark' ? t('lightMode') : t('darkMode')}><Button className='navbar-action-button theme-toggle-button' aria-label={mode === 'dark' ? t('lightMode') : t('darkMode')} icon={mode === 'dark' ? <SunOutlined /> : <MoonOutlined />} onClick={toggleMode} /></Tooltip>
           <Tooltip title={t('logout')}><Button className='navbar-action-button logout-button' aria-label={t('logout')} icon={<LogoutOutlined />} onClick={handleClick}><span>{t('logout')}</span></Button></Tooltip>
         </div>
