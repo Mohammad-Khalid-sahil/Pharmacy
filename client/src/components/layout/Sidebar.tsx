@@ -45,6 +45,11 @@ const Sidebar = () => {
   }, [location.pathname, isMobileSidebar]);
 
   useEffect(() => {
+    const content = document.querySelector<HTMLElement>('.app-content');
+    if (content) content.scrollTop = 0;
+  }, [location.pathname]);
+
+  useEffect(() => {
     if (!isMobileSidebar || collapsed) return;
 
     const closeOnEscape = (event: KeyboardEvent) => {
