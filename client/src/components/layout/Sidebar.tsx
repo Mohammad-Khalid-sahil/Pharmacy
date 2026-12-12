@@ -14,8 +14,8 @@ import { getPersistedProfileUser } from '../../utils/profileStorage';
 const { Content, Sider } = Layout;
 
 const languageLabels = {
-  fa: 'Ø¯Ø±ÛŒ',
-  ps: 'Ù¾ÚšØªÙˆ',
+  fa: 'دری',
+  ps: 'پښتو',
   en: 'English',
 } as const;
 
@@ -50,7 +50,7 @@ const Sidebar = () => {
 
   useEffect(() => {
     window.pharmacyZoom?.set(zoomFactor);
-  }, []);
+  }, [zoomFactor]);
 
   useEffect(() => {
     if (isMobileSidebar) setCollapsed(true);
@@ -77,15 +77,50 @@ const Sidebar = () => {
           onClick={() => setCollapsed(true)}
         />
       )}
-      <Button
-        className='mobile-nav-toggle'
-        type='primary'
-        aria-label={collapsed ? 'Open navigation menu' : 'Close navigation menu'}
-        aria-expanded={!collapsed}
-        aria-controls='primary-navigation'
-        icon={collapsed ? <MenuOutlined /> : <CloseOutlined />}
-        onClick={() => setCollapsed((value) => !value)}
-      />
+      <header className='mobile-app-navbar' aria-label={t('appName')}>
+        <div className='mobile-app-navbar__top'>
+          <PharmacyLogo size={36} showText title={t('appName')} tone='light' />
+          <Button
+            className='mobile-nav-toggle'
+            aria-label={collapsed ? 'Open navigation menu' : 'Close navigation menu'}
+            aria-expanded={!collapsed}
+            aria-controls='primary-navigation'
+            icon={collapsed ? <MenuOutlined /> : <CloseOutlined />}
+            onClick={() => setCollapsed((value) => !value)}
+          />
+        </div>
+        <div className='mobile-app-navbar__actions'>
+          <div className='language-switcher mobile-language-switcher' role='group' aria-label='Language'>
+            {(['fa', 'ps', 'en'] as const).map((item) => (
+              <button
+                className={language === item ? 'active' : ''}
+                onClick={() => setLanguage(item)}
+                key={item}
+                type='button'
+                aria-pressed={language === item}
+              >
+                {languageLabels[item]}
+              </button>
+            ))}
+          </div>
+          <Tooltip title={mode === 'dark' ? t('lightMode') : t('darkMode')}>
+            <Button
+              className='theme-toggle-button mobile-navbar-icon-button'
+              aria-label={mode === 'dark' ? t('lightMode') : t('darkMode')}
+              onClick={toggleMode}
+              icon={mode === 'dark' ? <SunOutlined /> : <MoonOutlined />}
+            />
+          </Tooltip>
+          <Tooltip title={t('logout')}>
+            <Button
+              className='logout-button mobile-navbar-icon-button'
+              aria-label={t('logout')}
+              onClick={handleClick}
+              icon={<LogoutOutlined />}
+            />
+          </Tooltip>
+        </div>
+      </header>
       <Sider
         breakpoint='lg'
         collapsed={collapsed}
@@ -102,24 +137,32 @@ const Sidebar = () => {
       >
         <div className='sidebar-brand'>
           <PharmacyLogo size={46} showText title={t('appName')} tone='light' />
-          <div className='language-switcher'>
-            {(['fa', 'ps', 'en'] as const).map((item) => (
-              <button className={language === item ? 'active' : ''} onClick={() => setLanguage(item)} key={item} type='button'>
-                {languageLabels[item]}
-              </button>
-            ))}
+          <div className='sidebar-desktop-controls'>
+            <div className='language-switcher'>
+              {(['fa', 'ps', 'en'] as const).map((item) => (
+                <button
+                  className={language === item ? 'active' : ''}
+                  onClick={() => setLanguage(item)}
+                  key={item}
+                  type='button'
+                  aria-pressed={language === item}
+                >
+                  {languageLabels[item]}
+                </button>
+              ))}
+            </div>
+            <Tooltip title={mode === 'dark' ? t('lightMode') : t('darkMode')} placement={dir === 'rtl' ? 'left' : 'right'}>
+              <Button
+                className='theme-toggle-button'
+                onClick={toggleMode}
+                icon={mode === 'dark' ? <SunOutlined /> : <MoonOutlined />}
+                block
+              >
+                <span className='theme-toggle-button__text'>{mode === 'dark' ? t('lightMode') : t('darkMode')}</span>
+              </Button>
+            </Tooltip>
           </div>
-          <Tooltip title={mode === 'dark' ? t('lightMode') : t('darkMode')} placement={dir === 'rtl' ? 'left' : 'right'}>
-            <Button
-              className='theme-toggle-button'
-              onClick={toggleMode}
-              icon={mode === 'dark' ? <SunOutlined /> : <MoonOutlined />}
-              block
-            >
-              <span className='theme-toggle-button__text'>{mode === 'dark' ? t('lightMode') : t('darkMode')}</span>
-            </Button>
-          </Tooltip>
-          <div className='language-switcher'>
+          <div className='language-switcher sidebar-zoom-controls'>
             <Tooltip title='Zoom out'>
               <button type='button' onClick={() => setZoom(zoomFactor - 0.1)}><MinusOutlined /></button>
             </Tooltip>
@@ -170,4 +213,3 @@ const Sidebar = () => {
 };
 
 export default Sidebar;
-
