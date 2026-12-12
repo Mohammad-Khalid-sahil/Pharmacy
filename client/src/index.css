@@ -241,6 +241,16 @@ select {
     transparent;
 }
 
+.sidebar-desktop-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.mobile-app-navbar {
+  display: none;
+}
+
 .brand-logo {
   width: 100%;
   display: flex;
@@ -6326,6 +6336,92 @@ textarea.ant-input {
 }
 
 @media (max-width: 991px) {
+  .mobile-app-navbar {
+    position: fixed;
+    z-index: 1003;
+    inset: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.55rem 0.75rem 0.65rem;
+    border-bottom: 1px solid rgba(153, 246, 228, 0.2);
+    background: color-mix(in srgb, var(--color-sidebar) 96%, transparent);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(14px);
+  }
+
+  .mobile-app-navbar__top {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .mobile-app-navbar__top .brand-logo {
+    width: auto;
+    max-width: calc(100% - 58px);
+    gap: 0.5rem;
+  }
+
+  .mobile-app-navbar__top .brand-logo__text strong {
+    max-width: min(52vw, 12rem);
+    color: var(--color-text-strong);
+    font-size: 0.88rem;
+  }
+
+  .mobile-app-navbar__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .mobile-language-switcher.language-switcher {
+    width: auto;
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    gap: 0.3rem;
+  }
+
+  .mobile-language-switcher.language-switcher button {
+    flex: 0 1 auto;
+    min-width: 0;
+    min-height: 34px;
+    padding-inline: 0.58rem;
+    font-size: 0.72rem;
+  }
+
+  .mobile-navbar-icon-button.ant-btn {
+    flex: 0 0 40px;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 !important;
+    justify-content: center;
+    border-radius: 12px !important;
+  }
+
+  .mobile-navbar-icon-button.ant-btn .anticon {
+    margin: 0 !important;
+  }
+
+  .mobile-navbar-icon-button.logout-button.ant-btn {
+    border-color: rgba(252, 165, 165, 0.72) !important;
+    color: #fff !important;
+  }
+
+  .mobile-navbar-icon-button.logout-button.ant-btn:hover {
+    color: #fff !important;
+  }
+
+  .sidebar-desktop-controls,
+  .app-sidebar .sidebar-footer {
+    display: none !important;
+  }
+
   .app-sidebar.ant-layout-sider {
     position: fixed !important;
     z-index: 1001;
@@ -6341,26 +6437,39 @@ textarea.ant-input {
   }
 
   .mobile-nav-toggle.ant-btn {
-    position: fixed;
-    z-index: 1003;
-    inset-block-start: 12px;
-    inset-inline-start: 12px;
+    position: relative;
+    z-index: auto;
     display: inline-flex;
     width: 46px;
     min-width: 46px;
     height: 46px;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(153, 246, 228, 0.72) !important;
     border-radius: 14px;
-    background: var(--color-primary);
+    background: #0f766e !important;
+    color: #fff !important;
     box-shadow: 0 8px 22px rgba(6, 31, 36, 0.24);
     font-size: 19px;
   }
 
   .mobile-nav-toggle.ant-btn:hover,
   .mobile-nav-toggle.ant-btn:focus-visible {
-    background: var(--color-primary-hover);
+    border-color: #5eead4 !important;
+    background: #115e59 !important;
+    color: #fff !important;
+  }
+
+  :root[data-theme='dark'] .mobile-nav-toggle.ant-btn {
+    border-color: rgba(94, 234, 212, 0.8) !important;
+    background: #14b8a6 !important;
+    color: #062d2b !important;
+  }
+
+  :root[data-theme='dark'] .mobile-nav-toggle.ant-btn:hover,
+  :root[data-theme='dark'] .mobile-nav-toggle.ant-btn:focus-visible {
+    background: #2dd4bf !important;
+    color: #062d2b !important;
   }
 
   .mobile-drawer-backdrop {
@@ -6381,13 +6490,14 @@ textarea.ant-input {
   }
 
   .app-content {
-    padding-block-start: 70px !important;
+    padding-block-start: 126px !important;
   }
 }
 
 @media (min-width: 992px) {
   .mobile-nav-toggle.ant-btn,
-  .mobile-drawer-backdrop {
+  .mobile-drawer-backdrop,
+  .mobile-app-navbar {
     display: none;
   }
 }
