@@ -6,7 +6,7 @@ import { FieldValues, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import toastMessage from '../../lib/toastMessage';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { DEFAULT_LOCAL_USER, getCurrentUser, loginUser, TUser } from '../../redux/services/authSlice';
+import { getCurrentUser, loginUser, TUser } from '../../redux/services/authSlice';
 import { useLanguage } from '../../i18n/LanguageContext';
 import PharmacyLogo from '../../components/branding/PharmacyLogo';
 import { useThemeMode } from '../../theme/ThemeContext';
@@ -30,8 +30,8 @@ const LoginPage = () => {
     formState: { errors },
   } = useForm({
     defaultValues: {
-      email: import.meta.env.VITE_DEMO_EMAIL || DEFAULT_LOCAL_USER.email,
-      password: import.meta.env.VITE_DEMO_PASSWORD || DEFAULT_LOCAL_USER.password,
+      email: '',
+      password: '',
     },
   });
 
@@ -51,10 +51,26 @@ const LoginPage = () => {
             headers: { 'content-type': 'application/json' },
             body: JSON.stringify({ email: String(data.email), password: String(data.password) }),
           }).then(async (response) => {
-            const payload = await response.json();
+            const responseText = await response.text();
+            let payload: any;
+            try {
+              payload = responseText ? JSON.parse(responseText) : null;
+            } catch {
+              payload = null;
+            }
+
+            if (!payload || typeof payload !== 'object') {
+              return {
+                success: false,
+                message: response.status === 404
+                  ? 'سرویس ورود پیدا نشد. نشانی API در تنظیمات سایت موجود نیست.'
+                  : 'پاسخ سرور معتبر نیست. لطفاً اتصال API را بررسی کنید.',
+              };
+            }
+
             return response.ok
               ? { success: payload.success, token: payload.data?.token, user: payload.data?.user, message: payload.message }
-              : { success: false, message: payload.message };
+              : { success: false, message: payload.message || 'ورود انجام نشد. لطفاً دوباره تلاش کنید.' };
           });
 
       if (res.success && res.token && res.user) {
@@ -152,3 +168,4 @@ const LoginPage = () => {
 };
 
 export default LoginPage;
+
