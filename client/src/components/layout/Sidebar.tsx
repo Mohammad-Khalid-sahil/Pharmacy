@@ -1,4 +1,4 @@
-import { LogoutOutlined, MinusOutlined, MoonOutlined, PlusOutlined, RedoOutlined, SunOutlined, UserOutlined } from '@ant-design/icons';
+import { CloseOutlined, LogoutOutlined, MenuOutlined, MinusOutlined, MoonOutlined, PlusOutlined, RedoOutlined, SunOutlined, UserOutlined } from '@ant-design/icons';
 import { Avatar, Button, Layout, Menu, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
@@ -14,15 +14,15 @@ import { getPersistedProfileUser } from '../../utils/profileStorage';
 const { Content, Sider } = Layout;
 
 const languageLabels = {
-  fa: 'دری',
-  ps: 'پښتو',
+  fa: 'Ø¯Ø±ÛŒ',
+  ps: 'Ù¾ÚšØªÙˆ',
   en: 'English',
 } as const;
 
 const Sidebar = () => {
-  const [collapsed, setCollapsed] = useState(false);
+  const [isMobileSidebar, setIsMobileSidebar] = useState(() => typeof window !== 'undefined' && window.innerWidth < 992);
+  const [collapsed, setCollapsed] = useState(() => typeof window !== 'undefined' && window.innerWidth < 992);
   const [zoomFactor, setZoomFactor] = useState(() => Number(localStorage.getItem('pharmacy.zoomFactor') || 1));
-  const [isMobileSidebar, setIsMobileSidebar] = useState(false);
   const dispatch = useAppDispatch();
   const user = useAppSelector(getCurrentUser);
   const items = useSidebarItems(user);
@@ -52,8 +52,40 @@ const Sidebar = () => {
     window.pharmacyZoom?.set(zoomFactor);
   }, []);
 
+  useEffect(() => {
+    if (isMobileSidebar) setCollapsed(true);
+  }, [location.pathname, isMobileSidebar]);
+
+  useEffect(() => {
+    if (!isMobileSidebar || collapsed) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setCollapsed(true);
+    };
+
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [isMobileSidebar, collapsed]);
+
   return (
     <Layout className='app-shell' dir={dir}>
+      {isMobileSidebar && !collapsed && (
+        <button
+          type='button'
+          className='mobile-drawer-backdrop'
+          aria-label='Close navigation menu'
+          onClick={() => setCollapsed(true)}
+        />
+      )}
+      <Button
+        className='mobile-nav-toggle'
+        type='primary'
+        aria-label={collapsed ? 'Open navigation menu' : 'Close navigation menu'}
+        aria-expanded={!collapsed}
+        aria-controls='primary-navigation'
+        icon={collapsed ? <MenuOutlined /> : <CloseOutlined />}
+        onClick={() => setCollapsed((value) => !value)}
+      />
       <Sider
         breakpoint='lg'
         collapsed={collapsed}
@@ -66,6 +98,7 @@ const Sidebar = () => {
         onCollapse={setCollapsed}
         width={264}
         className='app-sidebar'
+        id='primary-navigation'
       >
         <div className='sidebar-brand'>
           <PharmacyLogo size={46} showText title={t('appName')} tone='light' />
@@ -113,6 +146,9 @@ const Sidebar = () => {
           className='sidebar-menu'
           selectedKeys={[selectedKey]}
           items={items}
+          onClick={() => {
+            if (isMobileSidebar) setCollapsed(true);
+          }}
         />
 
         <div className='sidebar-footer'>
@@ -134,3 +170,4 @@ const Sidebar = () => {
 };
 
 export default Sidebar;
+
