@@ -5035,9 +5035,17 @@ textarea.ant-input {
   min-height: 36px;
   margin-bottom: var(--space-3);
   padding-inline: var(--space-4);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  text-transform: none;
   border-color: #cfe2e7;
   background: rgba(255, 255, 255, 0.92);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.auth-input::placeholder {
+  font-size: 0.82rem;
+  opacity: 1;
 }
 
 .auth-input:hover {
@@ -5055,6 +5063,10 @@ textarea.ant-input {
   color: #12343b;
   font-size: 0.8rem;
   font-weight: 700;
+}
+
+:root[data-theme='dark'] .auth-input-label {
+  color: #d4e2e8;
 }
 
 .auth-error-text {
