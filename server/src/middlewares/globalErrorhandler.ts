@@ -11,7 +11,17 @@ import handleCustomError from '../errors/handleCustomError';
 import CustomError from '../errors/customError';
 import httpStatus from 'http-status';
 
-const globalErrorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
+const globalErrorHandler: ErrorRequestHandler = (err, req, res, _next) => {
+  if (config.nodeEnv === 'production') {
+    const errorName = err instanceof Error ? err.name : 'UnknownError';
+    const errorMessage = err instanceof Error ? err.message : String(err);
+    console.error('[api-error]', {
+      name: errorName,
+      method: req.method,
+      path: req.path,
+      message: errorMessage.slice(0, 300),
+    });
+  }
   const errorResponse = {
     success: false,
     statusCode: 500,
